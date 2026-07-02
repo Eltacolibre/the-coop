@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Coop — A Luxury Knowledge Compendium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0c0b0a;
+    --card: #151311;
+    --gold: #c9a84c;
+    --gold-dim: #8a7330;
+    --cream: #e8e0d4;
+    --text: #d4cfc8;
+    --text-muted: #8a8580;
+    --border: #252120;
+    --hover: #1f1c19;
+    --danger: #8b3a3a;
+    --success: #3a7a5a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HEADER === */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(12,11,10,0.98) 60%, rgba(12,11,10,0));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 24px 40px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+  .brand .accent {
+    color: var(--gold);
+  }
+  .brand .tagline {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .nav-tab {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .nav-tab:hover { color: var(--cream); background: var(--hover); }
+  .nav-tab.active {
+    color: var(--cream);
+    background: var(--hover);
+    border: 1px solid var(--gold-dim);
+    box-shadow: 0 0 20px rgba(201,168,76,0.06);
+  }
+
+  /* === MAIN === */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 40px 80px;
+  }
+
+  /* === HERO SECTION === */
+  .hero {
+    text-align: center;
+    padding: 60px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+  .hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 48px;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h2 em { font-style: italic; color: var(--gold); }
+  .hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-muted);
+  }
+  .hero .coop-quote {
+    margin-top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--gold-dim);
+    padding: 16px 24px;
+    border-left: 2px solid var(--gold-dim);
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* === CATEGORY SECTION === */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+  }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  /* === ITEM CARD === */
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .item-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .item-card:hover {
+    border-color: var(--gold-dim);
+    background: var(--hover);
+    transform: translateY(-2px);
+  }
+  .item-card:hover::before { opacity: 0.6; }
+  .item-card.expanded {
+    border-color: var(--gold);
+    background: var(--hover);
+  }
+  .item-card.expanded::before { opacity: 1; background: linear-gradient(90deg, var(--gold), var(--gold), var(--gold)); }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .item-name .subtitle {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+  .item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .item-brief {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  /* Expanded content */
+  .item-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+    opacity: 0;
+  }
+  .item-card.expanded .item-details {
+    max-height: 800px;
+    opacity: 1;
+  }
+  .item-details-inner {
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .detail-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .detail-monologue {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--cream);
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    background: rgba(201,168,76,0.04);
+    border-radius: 8px;
+    border-left: 2px solid var(--gold-dim);
+  }
+  .detail-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat {
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .stat-value {
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 400;
+  }
+  .stat-value.gold { color: var(--gold); }
+
+  /* === VIEW TOGGLING === */
+  .browse-view:not(.active),
+  .quiz-section:not(.active),
+  .about-section:not(.active) {
+    display: none;
+  }
+
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--cream);
+    margin-bottom: 32px;
+    line-height: 1.4;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 20px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+  }
+  .quiz-opt:hover {
+    border-color: var(--gold-dim);
+    background: var(--hover);
+  }
+  .quiz-opt.correct {
+    border-color: var(--success);
+    background: rgba(58,122,90,0.1);
+    color: #7fcf9f;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--danger);
+    background: rgba(139,58,58,0.1);
+    color: #cf7f7f;
+  }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-result {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    min-height: 48px;
+  }
+  .quiz-next {
+    background: var(--gold-dim);
+    border: none;
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 12px 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .quiz-next:hover { background: var(--gold); }
+  .quiz-score {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  /* === ABOUT === */
+  .about-content {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .about-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .about-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .about-content .highlight {
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .header { padding: 16px 20px 14px; }
+    .header-inner { flex-direction: column; gap: 12px; }
+    .brand h1 { font-size: 22px; }
+    .main { padding: 20px 16px 60px; }
+    .hero { padding: 32px 0 28px; }
+    .hero h2 { font-size: 32px; }
+    .category-grid { grid-template-columns: 1fr; gap: 14px; }
+    .detail-stats { grid-template-columns: 1fr; }
+    .quiz-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1>THE <span class="accent">COOP</span></h1>
+      <span class="tagline">A Luxury Knowledge Compendium</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="browse">The Collection</button>
+      <button class="nav-tab" data-view="quiz">Test Your Knowledge</button>
+      <button class="nav-tab" data-view="about">About</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ===== BROWSE VIEW ===== -->
+  <div id="view-browse" class="browse-view active">
+    <div class="hero">
+      <h2>Know what they <em>can't</em> afford.</h2>
+      <p>A curated directory of the world's finest objects — their provenance, their price, and precisely what they signal to the people across the street.</p>
+      <div class="coop-quote">
+        "The problem isn't that you don't have taste. It's that you don't know how to weaponize it."
+      </div>
+    </div>
+    <div id="app-root"></div>
+  </div>
+
+  <!-- ===== QUIZ VIEW ===== -->
+  <div id="view-quiz" class="quiz-section">
+    <div class="hero" style="padding-bottom:32px;margin-bottom:32px;">
+      <h2>Test Your <em>Knowledge</em></h2>
+      <p>Think you know your Patek from your Piaget? Your Margaux from your Montrachet? Let's find out.</p>
+    </div>
+    <div id="quiz-root" class="quiz-card"></div>
+  </div>
+
+  <!-- ===== ABOUT VIEW ===== -->
+  <div id="view-about" class="about-section">
+    <div class="hero" style="padding-bottom:32px;margin-bottom:32px;">
+      <h2>About <em>The Coop</em></h2>
+    </div>
+    <div class="about-content">
+      <p>Inspired by <span class="highlight">Apple TV+'s <em>Your Friends & Neighbors</em></span>, where Jon Hamm's Andrew "Coop" Cooper — a freshly-unemployed hedge fund manager — fills the void by liberating luxury goods from his neighbors' homes. The series became a showcase for the world's most covetable objects: Patek Philippes, Roy Lichtensteins, Birkin bags, first-growth Bordeaux. And Coop, in his magpie way, became a reluctant authority on what things are <em>really</em> worth.</p>
+      <p>This is a companion to that energy. A pocket guide for anyone who wants to walk into a room and know — without needing to check their phone — whether that's a 5070P or a 5711. Whether the wine is a Super Tuscan or a Paso Robles that got lucky. Whether the bag is a Himalayan or a Togo.</p>
+      <p class="highlight" style="font-style:italic;">"Wealth whispers. But knowledge? Knowledge has a voice."</p>
+      <p style="margin-top:24px;font-size:12px;color:var(--text-muted);">Prices are approximate market ranges and fluctuate. All items mentioned are genuine objects of design, horology, or craftsmanship — no endorsement implied, just appreciation.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  THE COOP — A Luxury Knowledge Compendium &middot; Inspired by <em>Your Friends & Neighbors</em> on Apple TV+
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const CATEGORIES = [
+  {
+    id: 'watches',
+    name: 'Watches',
+    icon: '⌚',
+    items: [
+      {
+        name: 'Patek Philippe Nautilus 5711/1A',
+        subtitle: 'The One That Started The Madness',
+        price: '$150,000 – $250,000+',
+        brief: 'Stainless steel sports watch with blue dial. Retail was ~$34K. Good luck.',
+        monologue: 'This is the watch every hedge fund guy on the Upper East Side pretends he bought because he appreciated the design. He didn\'t. He bought it because it\'s a flex that only other rich people recognize. A steel watch that costs more than a Honda — and that\'s the point. It whispers "I have connections" because you can\'t just walk into a boutique and buy one. You have to be on a list. A list that takes three years and a purchase history to get onto.',
+        neighborImpression: 'Your neighbor will say "nice watch." Your neighbor\'s neighbor will nod slowly and say nothing, because he knows exactly what it cost.',
+        collectibility: 'Extremely high — discontinued, hyper-limited production',
+        investmentPotential: 'Appreciated 400%+ since retail'
+      },
+      {
+        name: 'Patek Philippe Grand Complications 5070P',
+        subtitle: 'The Chronograph That Ends Arguments',
+        price: '$250,000 – $400,000',
+        brief: 'Platinum chronograph with manual-wind movement. A grail for grail collectors.',
+        monologue: 'This is what you buy when you\'ve already won. The 5070P in platinum — there is nothing louder than a watch that makes no noise at all. A manual-wind chronograph means you have to care enough to wind it every morning. That ritual separates the owners from the collectors. The platinum case has a density, a weight, a coldness on the wrist that says: I don\'t need to prove anything because the watch proves it for me.',
+        neighborImpression: 'Your neighbor won\'t recognize it. Your neighbor\'s watch guy will call his watch guy.',
+        collectibility: 'Platinum is the rarest metal variant',
+        investmentPotential: 'Strong — platinum Pateks hold and grow'
+      },
+      {
+        name: 'Rolex Daytona "Paul Newman" 6239',
+        subtitle: 'The One That Got Away (From Everyone)',
+        price: '$500,000 – $1,500,000+',
+        brief: 'Vintage exotic-dial chronograph that became the most collectible watch on Earth.',
+        monologue: 'This is the single greatest flex in all of horology. Not because it\'s rare — though it is — but because of the story. Paul Newman wore it. His wife gave it to him with "Drive Carefully" engraved on the back. For decades these watches sat in display cases, unloved, unwanted. Then suddenly they were the most sought-after object on the planet. A $300 watch from 1968 now changes hands for a million dollars. That\'s not collecting. That\'s alchemy.',
+        neighborImpression: 'Anyone who knows what this is will immediately reassess their entire opinion of you.',
+        collectibility: 'The holy grail of modern watch collecting',
+        investmentPotential: 'Auction records broken regularly, $17.8M for Newman\'s personal example'
+      },
+      {
+        name: 'Audemars Piguet Royal Oak "Jumbo" 15202ST',
+        subtitle: 'The Original Luxury Sports Watch',
+        price: '$60,000 – $120,000',
+        brief: 'Gerald Genta\'s 1972 masterpiece that saved the Swiss watch industry.',
+        monologue: 'Genta designed this in one night, sketched it on a napkin, and handed it to Audemars Piguet the next morning. They said it was too radical. It was an octagonal bezel with exposed screws on a steel bracelet — heresy in a world of gold round dress watches. But it worked. It created an entirely new category: the luxury sports watch. Every integrated-bracelet watch you see today — every Nautilus, every Overseas, every Laureato — exists because of this single design.',
+        neighborImpression: 'Not everyone gets it. The ones who do are the ones worth impressing.',
+        collectibility: 'First-generation "Jumbo" refs are highly sought',
+        investmentPotential: 'Consistent 5-10% yearly appreciation'
+      },
+      {
+        name: 'Vacheron Constantin Historiques Cornes de Vache 1955',
+        subtitle: 'The Quiet Billionaire',
+        price: '$80,000 – $120,000',
+        brief: 'Platinum chronograph with "cow horn" lugs. So rare even Vacheron collectors miss it.',
+        monologue: 'Most people have never heard of Vacheron Constantin. That\'s the point. It\'s the oldest continuously operating watch manufacture in the world — 1755. Longer than Patek. Longer than AP. But they don\'t advertise. They don\'t court celebrities. They just make the most exquisitely finished watches on earth and trust that the right people will find them. The Cornes de Vache — the cow-horn lugs — is a 1950s design revived in platinum. It is the watch you buy when you don\'t want anyone to know how much you spent.',
+        neighborImpression: 'Your neighbor will think it\'s a nice vintage piece. Your neighbor\'s banker will know exactly what it is.',
+        collectibility: 'Limited production — fewer than 100 made in platinum',
+        investmentPotential: 'Undervalued relative to Patek/AP — strong upside'
+      },
+      {
+        name: 'F.P. Journe Chronomètre Souverain',
+        subtitle: 'The Insider\'s Choice',
+        price: '$35,000 – $60,000',
+        brief: 'Independent watchmaker. 18k rose gold movement. No one outside the hobby knows it.',
+        monologue: 'F.P. Journe makes watches entirely in-house — movement, case, dial, everything. He does not sell to celebrities. He does not sponsor events. He just makes about 900 watches a year, and they sell out within hours of announcement. The Chronomètre Souverain has a movement made entirely of rose gold. The crown is shaped like a coin edge. The dial is silver-plated and hand-engraved. It is the quietest flex in watchmaking. The only people who recognize it are the people who already have one.',
+        neighborImpression: 'Zero — and that\'s exactly the point. The people who know will come up to you.',
+        collectibility: 'High — independent, low production, cult following',
+        investmentPotential: 'Consistent above-retail secondary market'
+      }
+    ]
+  },
+  {
+    id: 'wine',
+    name: 'Wine & Spirits',
+    icon: '🍷',
+    items: [
+      {
+        name: 'Romanée-Conti (Domaine de la Romanée-Conti)',
+        subtitle: 'The Bottle That Costs More Than Your Car',
+        price: '$20,000 – $50,000+ per bottle',
+        brief: 'Pinot Noir from a 4.5-acre monopole in Burgundy. The Holy Grail of wine.',
+        monologue: 'Romanée-Conti is not a wine. It\'s a religious experience that happens to be sold by the bottle. Four and a half acres of red clay and limestone in Vosne-Romanée that produce maybe 6,000 bottles a year. There are more people who want to taste it than there are molecules in any given bottle. The waiting list is measured in decades. You don\'t buy Romanée-Conti. You are vetted and then — if the DRC committee decides you are worthy — you are allowed to purchase it. The wine itself tastes like the earth after rain, like violets, like something you can\'t quite name. That\'s the point.',
+        neighborImpression: 'Serve this at a dinner party and the conversation stops. Everyone knows something important just happened.',
+        collectibility: 'Every vintage is collected. Old vintages are museum pieces.',
+        investmentPotential: 'One of the best-performing luxury assets of the last 20 years'
+      },
+      {
+        name: 'Château Margaux 1787',
+        subtitle: 'The Most Expensive Bottle Never Drunk',
+        price: '$225,000 (estimated, never sold)',
+        brief: 'Bottle from Thomas Jefferson\'s personal collection. Thrice provenanced.',
+        monologue: 'This bottle has Thomas Jefferson\'s initials etched into the glass. He bought it in 1787 while serving as ambassador to France. It surfaced in a Paris cellar in 1985, authenticated by experts, offered for $225,000 — and then a waiter knocked it off a serving cart at a charity dinner. Six inches of fall. Two hundred years of history. The bottle didn\'t break, but the cork was pushed in. The wine was lost. It\'s insured for $225,000 and now sits as a relic to the fragility of desire. You can own the rarest thing in the world and lose it in six inches.',
+        neighborImpression: 'Don\'t serve it. Just mention you know the story. That\'s the real flex.',
+        collectibility: 'One of a kind — Jefferson provenance',
+        investmentPotential: 'Priceless (literally insured, not for sale)'
+      },
+      {
+        name: 'Hennessy Paradis Imperial Cognac',
+        subtitle: 'The Real Stuff, Not That Hype Juice',
+        price: '$3,000 – $5,000 per bottle',
+        brief: 'Cognac blended from eaux-de-vie aged up to 130 years. Not for mixing.',
+        monologue: 'I see people spending $2,000 on bottles that are all hype and no history. Neon labels. Celebrity endorsements. Then they pour it into a rocks glass with a giant cube and can\'t taste a thing. Paradis Imperial is the opposite. Master blender Yann Fillioux selects eaux-de-vie that were distilled when Queen Victoria was still on the throne. Some of the components in this blend are from the 1870s. The 1870s. You are not drinking cognac. You are drinking liquid that was aging in oak before your great-grandparents were born.',
+        neighborImpression: 'They\'ll be confused you didn\'t bring the $200 bottle with the skull on it. That\'s how you know.',
+        collectibility: 'Limited yearly production',
+        investmentPotential: 'Moderate — drink it, don\'t flip it'
+      },
+      {
+        name: 'Screaming Eagle Cabernet Sauvignon 1992',
+        subtitle: 'The Cult That Started All The Cults',
+        price: '$6,000 – $15,000 per bottle',
+        brief: 'The original Napa cult wine. 225 cases made. Robert Parker gave it 99 points.',
+        monologue: 'Before Screaming Eagle, California wine was just... California wine. Then in 1992 Jean Phillips made 225 cases of Cabernet from a hillside vineyard in Oakville. Parker tasted it and gave it 99 points. The waitlist exploded to 5,000 names. The wine sells for $6,000 on the secondary market before it\'s even released. It is the original allocation-bait wine and it has never been equaled. People say it tastes like cassis and cedar and violets. It tastes like wanting something you can\'t have.',
+        neighborImpression: 'Open this at a dinner and the wine snob at the table will text their friends. They won\'t even taste it first.',
+        collectibility: 'Every vintage allocated, highly sought',
+        investmentPotential: 'Excellent — especially older vintages'
+      },
+      {
+        name: 'Macallan 1926 60 Year Old "The Macallan in Lalique"',
+        subtitle: 'The Million-Dollar Dram',
+        price: '$1,500,000 – $2,700,000',
+        brief: 'A single cask bottled in 1986. Some bottles have sold for over $2.7M at auction.',
+        monologue: 'There are 40 bottles of this whisky in existence. Twelve of them were labeled by pop artists — Peter Blake, Valerio Adami. One of the Adami bottles sold for $2.7 million in 2019, making it the most expensive bottle of whisky ever sold. A million and a half dollars for a bottle that holds maybe 40 drinks. That\'s thirty-seven thousand dollars per pour. And you know what the most interesting part is? Most of these bottles will never be opened. Someone paid $2.7 million to own something they will never taste.',
+        neighborImpression: 'Don\'t open it. Just let them see the box. That\'s enough.',
+        collectibility: 'One of 40 bottles. Several already destroyed/consumed.',
+        investmentPotential: 'Record-breaking auction performer'
+      }
+    ]
+  },
+  {
+    id: 'art',
+    name: 'Art',
+    icon: '🎨',
+    items: [
+      {
+        name: 'Roy Lichtenstein — "Masterpiece" (1962)',
+        subtitle: 'Comic Strips That Cost More Than Houses',
+        price: '$40,000,000 – $60,000,000',
+        brief: 'Ben-Day dots, primary colors, a woman saying "Why, Brad darling!" - $45M please.',
+        monologue: 'Lichtenstein took the lowest form of visual culture — the comic book panel — blew it up onto canvas, and made it worth more than Old Masters. "Masterpiece" shows a woman swooning over a painting within a painting. It\'s Lichtenstein being meta before meta was a word. The Ben-Day dots are hand-painted, each one individually stenciled by an assistant. It took forever. And the result is a painting about painting that costs $45 million. You buy this not because you love comic strips, but because you understand that value is assigned, not inherent.',
+        neighborImpression: 'They\'ll say "I could do that." You\'ll say "But you didn\'t."',
+        collectibility: 'Major Pop Art icon — blue-chip',
+        investmentPotential: 'Proven long-term appreciation'
+      },
+      {
+        name: 'Jeff Koons — "Rabbit" (1986)',
+        subtitle: 'The $91 Million Stainless Steel Bunny',
+        price: '$91,000,000 (auction record for living artist, 2019)',
+        brief: 'Polished stainless steel. 41 inches. Looks like an inflatable. Weighs a ton.',
+        monologue: 'A three-foot stainless steel rabbit that looks like a pool toy sold for $91 million. Let that sit with you. Koons is the ultimate troll — he makes things that look cheap but cost a fortune to fabricate. Rabbit was made from a single sheet of mirror-polished stainless steel, folded and welded so seamlessly you can\'t find the seams. It reflects the viewer, the room, the entire gallery. You are looking at yourself looking at a three-foot bunny that costs more than a 747. That\'s the joke. And the joke is worth $91 million.',
+        neighborImpression: 'They will absolutely ask "Is that... a bunny?" Yes. A $91M bunny.',
+        collectibility: 'Edition of 3 + 1 artist proof — all in major collections',
+        investmentPotential: 'Peak? Possibly. Still a cultural landmark piece.'
+      },
+      {
+        name: 'Jean-Michel Basquiat — "Untitled (Skull)" (1982)',
+        subtitle: 'The Crown That Keeps Giving',
+        price: '$50,000,000 – $110,000,000',
+        brief: 'Acrylic and oilstick on canvas. A skull with a crown. One of the most recognizable images in modern art.',
+        monologue: 'Basquiat painted this at 22. Died at 27. The crown is his signature — a crown of thorns and graffiti and ambition. This painting sold for $110.5 million in 2017, making it the most expensive American artwork ever sold at auction. It\'s not just a painting. It\'s a document of a young Black artist breaking into a white-dominated world and building an empire with spray paint and a borrowed typewriter. You don\'t buy this painting. You buy a piece of the myth.',
+        neighborImpression: 'Instantly recognizable. Your guests will walk past the Koons to look at the Basquiat.',
+        collectibility: 'One of the most desirable modern artworks on earth',
+        investmentPotential: '10x+ in 15 years. Unlikely to repeat that, but floor is high.'
+      },
+      {
+        name: 'Banksy — "Love is in the Bin" (2018)',
+        subtitle: 'The Shredded Masterpiece',
+        price: '$18,000,000 – $25,000,000',
+        brief: 'The painting that half-shredded itself at Sotheby\'s. Now worth 18x what it was pre-shred.',
+        monologue: 'This is the most punk-rock thing ever to happen at an auction house. "Girl with Balloon" sold for £1 million at Sotheby\'s. The moment the hammer fell, the painting started shredding itself through a mechanism Banksy had hidden in the frame. Half the canvas hung in strips. Everyone panicked. And then the shredder jammed. The painting was renamed "Love is in the Bin" and sold three years later for £18.5 million — eighteen times what it made before it was destroyed. Banksy didn\'t destroy art. He created the most exciting art stunt of the 21st century and made his collectors richer in the process.',
+        neighborImpression: 'The ultimate conversation piece. "Wait, is that THE one?"',
+        collectibility: 'Unique — the only one that half-shredded',
+        investmentPotential: 'Went from £1M to £18.5M in 3 years'
+      }
+    ]
+  },
+  {
+    id: 'bags',
+    name: 'Handbags & Accessories',
+    icon: '👜',
+    items: [
+      {
+        name: 'Hermès Birkin 30 — Himalaya Niloticus Crocodile',
+        subtitle: 'The $500,000 Bag With Diamond Hardware',
+        price: '$300,000 – $500,000+',
+        brief: 'Matte white Himalayan crocodile, 18k white gold hardware set with 10+ carats of diamonds.',
+        monologue: 'A bag that costs more than a house in most of America. The Himalaya is the Holy Grail of Birkins. The crocodile skin is dyed from dark brown at the edges to pale cream at the center — like the Himalayan mountains, hence the name. Then Hermès puts 18-karat white gold hardware on it with over ten carats of VVS diamonds. There are fewer than a dozen of these in existence. You don\'t walk into Hermès and buy this. You don\'t get on a list for this. You are invited. And if you\'re not invited, you spend $500K on the secondary market.',
+        neighborImpression: 'A woman will faint. A man will ask "Is that real?" No, you spent $500K on a fake.',
+        collectibility: 'The rarest Birkin variant — investment-grade',
+        investmentPotential: 'Birkins have outperformed the S&P 500 for 20+ years'
+      },
+      {
+        name: 'Hermès Kelly 28 Sellier — Box Calf',
+        subtitle: 'Grace Kelly\'s Legacy',
+        price: '$12,000 – $20,000 (retail) / $25,000 – $40,000 (resale)',
+        brief: 'The structured trapezoid bag named after Princess Grace. The original "it bag."',
+        monologue: 'Before the Birkin, there was the Kelly. Grace Kelly used it to hide her pregnancy from the paparazzi in 1956, and a legend was born. The Sellier style — with the structured, visible stitching and rigid shape — is the purest expression. Box calf leather has a high-shine finish that scratches if you look at it wrong, which means a pristine vintage Kelly in box calf is a miracle of maintenance. It says: I take care of beautiful things.',
+        neighborImpression: 'Classic, refined, old-money. Your neighbor\'s wife will compliment it through gritted teeth.',
+        collectibility: 'Vintage Kellys in box calf are highly collectible',
+        investmentPotential: 'Steady appreciation, especially rare colors'
+      },
+      {
+        name: 'Chanel 2.55 Flap Bag — Vintage Lambskin',
+        subtitle: 'The Bag That Liberated Women\'s Hands',
+        price: '$6,000 – $15,000 (vintage)',
+        brief: 'Coco Chanel\'s 1955 original. Quilted lambskin, mademoiselle lock, chain strap.',
+        monologue: 'Before 1955, handbags were clutches — you had to hold them. Coco Chanel, who was tired of having her hands full, designed a bag with a strap so she could wear it on her shoulder. Revolutionary. The quilted pattern was inspired by the jackets of jockeys. The burgundy interior was the color of the convent uniforms she wore as a child. The "Mademoiselle" lock is a reference to her never marrying. Every detail has a story. That\'s why women don\'t just buy Chanel bags — they inherit them.',
+        neighborImpression: 'Timeless. A vintage 2.55 gets nods from people who know.',
+        collectibility: 'Vintage (pre-2000s) lambskin is the sweet spot',
+        investmentPotential: 'Chanel prices increase 10-15% annually'
+      }
+    ]
+  },
+  {
+    id: 'cars',
+    name: 'Automotive',
+    icon: '🏎️',
+    items: [
+      {
+        name: 'Ferrari 250 GTO (1962–1964)',
+        subtitle: 'The $70 Million Race Car',
+        price: '$50,000,000 – $70,000,000',
+        brief: 'Only 36 built. The most valuable car in the world. The Mona Lisa on wheels.',
+        monologue: 'You can\'t just buy a 250 GTO. There are 36 of them in the world, and their owners know each other. They talk to each other. If one comes up for sale — which happens maybe once every five years — the buyer is pre-approved by the existing owners. It\'s not a transaction. It\'s a coronation. Enzo Ferrari himself approved every buyer. You were buying into a fraternity. The car itself is a 3.0L V12 with 300 horsepower, which is nothing by modern standards. But that\'s not the point. The point is that there are 36 of them, and you don\'t have one.',
+        neighborImpression: 'They won\'t see it in the garage. They\'ll hear it from three blocks away.',
+        collectibility: 'The most valuable car marque in history',
+        investmentPotential: '10x+ over 20 years. Track record speaks for itself.'
+      },
+      {
+        name: 'Porsche 911 Carrera RS 2.7 (1973)',
+        subtitle: 'The Original "Ducktail"',
+        price: '$500,000 – $1,500,000',
+        brief: 'Homologation special. Lightweight. Fiberglass bumpers. A 911 stripped for the track.',
+        monologue: 'Porsche made the RS 2.7 to qualify for Group 4 racing. They stripped out the carpet, the sound deadening, the back seats, and replaced the rear bumper with fiberglass. Then they added the ducktail spoiler — the first production car with a functional rear spoiler. It was ugly. People hated it. Now it\'s one of the most desirable Porsches ever made. The RS stands for Rennsport — racing. The 2.7 is the engine size. Together they make a car that feels alive in a way modern Porsches can\'t replicate because they\'re too good.',
+        neighborImpression: 'Your car-guy neighbor will weep. Your non-car neighbor will ask "Is that a 911?" Close enough.',
+        collectibility: 'The most collectible 911 variant — cream of the crop',
+        investmentPotential: 'Explosive 200-400% gain in the last decade'
+      },
+      {
+        name: 'Mercedes-Benz 300SL Gullwing (1954–1957)',
+        subtitle: 'The Door That Goes Up',
+        price: '$1,500,000 – $8,000,000',
+        brief: 'The first direct fuel-injected production car. Doors open upward. Dreams are made.',
+        monologue: 'The Gullwing was a racing car for the road. The doors open upward because the frame rails were so high — it was built on a tubular space frame designed for racing, so conventional doors couldn\'t swing out. The direct fuel injection was borrowed from the WWII Messerschmitt fighter engine. It was the fastest production car in the world when it launched. 161 mph. In 1954. The Gullwing is the intersection of engineering necessity and aesthetic accident. The doors weren\'t designed to look cool. They were designed to work. And they became the most iconic door in automotive history.',
+        neighborImpression: 'Pull into the driveway and neighbors materialize. It\'s a lawn chair moment.',
+        collectibility: 'Gold-standard collector car — alloy-bodied examples are priceless',
+        investmentPotential: 'Strong — market is stable and growing'
+      }
+    ]
+  },
+  {
+    id: 'jewelry',
+    name: 'Jewelry & Timepieces',
+    icon: '💎',
+    items: [
+      {
+        name: 'Cartier "Tutti Frutti" Bracelet (1920s)',
+        subtitle: 'The Mughal-Inspired Masterpiece',
+        price: '$2,000,000 – $10,000,000+',
+        brief: 'Carved sapphires, rubies, and emeralds in an art-deco platinum setting.',
+        monologue: 'Cartier\'s "Tutti Frutti" pieces are the intersection of East and West in jewelry form. Inspired by the carved gems of Mughal India, Cartier\'s designers mixed carved rubies, sapphires, and emeralds in a riot of color. Each stone is individually carved — leaves, berries, flowers. There are no two identical pieces. Marjorie Merriweather Post owned one. So did Daisy Fellowes. The bracelet that sold for $10M in 2019 had been in the same family since the 1920s. They didn\'t sell it because they needed the money. They sold it because it was time for someone else to guard the treasure.',
+        neighborImpression: 'They won\'t know what it is. They\'ll just see $10M on your wrist and feel inadequate.',
+        collectibility: 'Museum-level — few surviving examples',
+        investmentPotential: 'Always strong at auction'
+      },
+      {
+        name: 'Graff Pink Diamond Ring',
+        subtitle: 'The $46 Million Pink Rock',
+        price: '$46,000,000 (auction, 2010)',
+        brief: 'A 24.78 carat fancy intense pink diamond. Rarer than anything you own combined.',
+        monologue: 'Pink diamonds are already the rarest of all colored diamonds. A 24.78 carat fancy intense pink is a unicorn. Graff bought this at Sotheby\'s in 2010 for $46 million and renamed it after himself. He didn\'t even recut it — it was already perfect. The Gemological Institute of America called it the most perfect diamond they\'d ever graded. There are maybe three people on earth who can afford this ring, and one of them owns it. The rest of us just get to look at pictures.',
+        neighborImpression: 'Unless your neighbor has a magnifying loupe at a dinner party, they won\'t know. That\'s the level we\'re at.',
+        collectibility: 'Unique — one of the finest pink diamonds ever graded',
+        investmentPotential: 'Colored diamonds appreciate steadily; pink diamond prices have tripled in 15 years'
+      }
+    ]
+  },
+  {
+    id: 'home',
+    name: 'Home & Decor',
+    icon: '🏛️',
+    items: [
+      {
+        name: 'Eames Lounge Chair & Ottoman (1956)',
+        subtitle: 'The $10,000 Chair (And Worth Every Cent)',
+        price: '$8,000 – $12,000 (new) / $4,000 – $8,000 (vintage)',
+        brief: 'Molded plywood and leather. Designed by Charles and Ray Eames. MoMA permanent collection.',
+        monologue: 'This chair has been in continuous production since 1956. It was designed by Charles and Ray Eames as a "well-known friend" — something warm and familiar after a long day. The dimensions were based on the way Charles sat in a first-class airplane seat. The headrest angle was adjusted until it reached the exact recline of a martini nap. It\'s in the Museum of Modern Art. It\'s been in every design-conscious living room since Eisenhower was president. You don\'t buy an Eames. You join a legacy.',
+        neighborImpression: 'The design-aware neighbor will nod approvingly. The others will just think it\'s a comfortable chair.',
+        collectibility: 'Vintage examples from Herman Miller with rosewood shells command premium',
+        investmentPotential: 'Good — quality vintage pieces appreciate'
+      },
+      {
+        name: 'Baccarat "Harcourt" Crystal Wine Glass',
+        subtitle: 'The Glass Napoleon Commissioned',
+        price: '$400 – $800 per glass',
+        brief: 'Crystal stemware made since 1841. The "glass of kings." Still hand-blown in France.',
+        monologue: 'Baccarat\'s Harcourt pattern was created in 1841 for King Louis-Philippe. Each glass is still hand-blown and hand-cut by artisans who train for ten years before they\'re allowed to cut the Harcourt pattern. The distinctive faceted stem and the wide bowl — it\'s designed to aerate wine before it hits your mouth. A set of eight is $6,000. You\'ll break one. That\'s okay. You can buy singles. The flex isn\'t having the set. The flex is knowing why it matters.',
+        neighborImpression: 'They\'ll pick it up and say "Oh, heavy." Yes. That\'s 24% lead crystal. It\'s supposed to be heavy.',
+        collectibility: 'Continuously produced since 1841 — vintage pieces with original etching are desirable',
+        investmentPotential: 'Limited — drinkware, not investment'
+      },
+      {
+        name: 'Fornasetti "Tema e Variazioni" Plate',
+        subtitle: 'Lina Cavalieri\'s Face, 500+ Times',
+        price: '$300 – $1,200 per plate',
+        brief: 'Ceramic plates with the face of opera singer Lina Cavalieri in endless variations.',
+        monologue: 'Piero Fornasetti was obsessed with one face: opera singer Lina Cavalieri. He painted her over 500 different ways — with hats, with flowers, as the moon, as a sunflower. Each plate is hand-painted in Milan. No two are exactly alike. You don\'t buy one. You buy a wall of them. A grid. A statement. A $10,000 obsession with a 19th-century soprano that becomes the focal point of your dining room. Your guests will ask "Who is that?" And you get to tell the story.',
+        neighborImpression: 'They\'ll think you\'re an eccentric art collector. You are.',
+        collectibility: 'Highly collectible — rare motifs command premium',
+        investmentPotential: 'Moderate — niche but growing'
+      }
+    ]
+  },
+  {
+    id: 'tailoring',
+    name: 'Tailoring & Style',
+    icon: '👔',
+    items: [
+      {
+        name: 'John Lobb "City II" Oxford (Bespoke)',
+        subtitle: 'The $7,000 Shoe That Lasts 30 Years',
+        price: '$6,000 – $8,000 (bespoke first pair)',
+        brief: 'Hand-lasted, hand-stitched calf leather. 6 months wait. Fits like a glove. Because it is.',
+        monologue: 'John Lobb on St. James\'s Street has been making shoes since 1849. A bespoke pair requires four visits, three fittings, and six months. They keep your last on file forever. You can order a new pair by phone — they don\'t need you to come in because they have your foot. Literally. A plaster cast of your foot sits in a basement that contains thousands of feet belonging to dukes, diplomats, and billionaires. The first pair costs $7,000. The second costs $5,000 because the last is already made. They last 30 years if you resole them. The most economical purchase you\'ll ever make.',
+        neighborImpression: 'No one sees the shoe. They see how you walk in it. That\'s the difference.',
+        collectibility: 'Bespoke items are personal — not collectible, but irreplaceable',
+        investmentPotential: 'Zero. You wear them. That\'s the point.'
+      },
+      {
+        name: 'Kiton Suit (Napoli)',
+        subtitle: 'The $8,000 Unconstructed Masterpiece',
+        price: '$6,000 – $12,000',
+        brief: 'Handmade in Naples. Over 25 hours of handwork. The softest shoulder in tailoring.',
+        monologue: 'Kiton suits are made in Naples by artisans who learned the craft from their fathers and grandfathers. The shoulders have no padding — just layer after layer of hand-stitched canvas that creates shape without structure. The chest is shaped on a steaming bust, not a pressing machine. The buttonholes take four hours each because they\'re hand-stitched with silk thread. A Kiton suit weighs less than your laptop. You can ball it up and stuff it in a suitcase, hang it up, and it falls perfectly. There are suits that cost more. There are no suits that fit better.',
+        neighborImpression: 'They won\'t know it\'s Kiton. They\'ll just think you\'re unusually well-dressed. That\'s the Kiton effect.',
+        collectibility: 'Vintage Kiton from the Ciro Paone era is highly sought',
+        investmentPotential: 'Moderate — vintage pieces hold value'
+      },
+      {
+        name: 'Brunello Cucinelli Cashmere Sweater',
+        subtitle: 'The $3,000 Sweater That Changed Solomeo',
+        price: '$2,000 – $4,000',
+        brief: 'Mongolian cashmere. Hand-finished in a medieval Umbrian village. The most comfortable thing you\'ll ever wear.',
+        monologue: 'Brunello Cucinelli took over a 14th-century hamlet in Umbria and turned it into the most ethical luxury brand in the world. His cashmere comes from Mongolian goats in the Gobi Desert. The fibers are hand-sorted, hand-spun, and hand-finished. The sweater has no label — it\'s embroidered inside the neck. You wear it because it\'s the softest thing you\'ll ever own. And you pay $3,000 because Brunello decided that his workers should earn ten times the Italian average and leave at 5:30 every day. You\'re not buying a sweater. You\'re buying a philosophy.',
+        neighborImpression: 'They\'ll touch your sleeve and say "That\'s nice." Yes. Yes it is.',
+        collectibility: 'Limited — seasonal colors are collectible',
+        investmentPotential: 'Moderate — holds value well on resale'
+      }
+    ]
+  }
+];
+
+// ============================================================
+// RENDER
+// ============================================================
+const root = document.getElementById('app-root');
+
+function renderCategory(cat) {
+  const section = document.createElement('div');
+  section.className = 'category-section';
+
+  const title = document.createElement('div');
+  title.className = 'section-title';
+  title.innerHTML = `${cat.icon} ${cat.name}`;
+  section.appendChild(title);
+
+  const grid = document.createElement('div');
+  grid.className = 'category-grid';
+
+  cat.items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.dataset.category = cat.id;
+
+    card.innerHTML = `
+      <div class="item-header">
+        <div class="item-name">
+          ${item.name}
+          <span class="subtitle">${item.subtitle}</span>
+        </div>
+        <div class="item-price">${item.price}</div>
+      </div>
+      <div class="item-brief">${item.brief}</div>
+      <div class="item-details">
+        <div class="item-details-inner">
+          <div class="detail-label">Coop's Monologue</div>
+          <div class="detail-monologue">${item.monologue}</div>
+          <div class="detail-stats">
+            <div class="stat">
+              <div class="stat-label">Neighbor Impression</div>
+              <div class="stat-value">${item.neighborImpression}</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Collectibility</div>
+              <div class="stat-value gold">${item.collectibility}</div>
+            </div>
+            <div class="stat" style="grid-column: 1 / -1;">
+              <div class="stat-label">Investment Potential</div>
+              <div class="stat-value">${item.investmentPotential}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      const wasExpanded = card.classList.contains('expanded');
+      // Close all
+      document.querySelectorAll('.item-card.expanded').forEach(c => c.classList.remove('expanded'));
+      if (!wasExpanded) card.classList.add('expanded');
+    });
+
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+  return section;
+}
+
+// Build all categories
+CATEGORIES.forEach(cat => root.appendChild(renderCategory(cat)));
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const tabs = document.querySelectorAll('.nav-tab');
+const views = {
+  browse: document.getElementById('view-browse'),
+  quiz: document.getElementById('view-quiz'),
+  about: document.getElementById('view-about')
+};
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    Object.keys(views).forEach(k => views[k].classList.toggle('active', k === tab.dataset.view));
+  });
+});
+
+// ============================================================
+// QUIZ
+// ============================================================
+const quizData = [
+  {
+    q: 'What material is the Patek Philippe 5070P case made of?',
+    opts: ['Stainless steel', 'Platinum', 'Rose gold', 'Titanium'],
+    correct: 1,
+    explain: 'Platinum. The 5070P is the platinum variant of Patek\'s legendary manual-wind chronograph. Platinum has a density that makes the case feel noticeably heavier and colder on the wrist.'
+  },
+  {
+    q: 'How many Ferrari 250 GTOs were ever built?',
+    opts: ['12', '36', '72', '101'],
+    correct: 1,
+    explain: 'Only 36. And most of them still exist, traded among a closed fraternity of collectors who approve each sale.'
+  },
+  {
+    q: 'Which wine brand sold a bottle for $2.7 million?',
+    opts: ['Château Margaux 1787', 'Romanée-Conti 1945', 'Macallan 1926 60 Year Old', 'Screaming Eagle 1992'],
+    correct: 2,
+    explain: 'The Macallan 1926 60 Year Old in a Lalique decanter. One bottle with a Valerio Adami label sold for $2.7M in 2019. Most will never be opened.'
+  },
+  {
+    q: 'What nickname does the Rolex Daytona 6239 carry?',
+    opts: ['The Panda', 'The Paul Newman', 'The Daytona Champ', 'The Big Red'],
+    correct: 1,
+    explain: '"Paul Newman" — the exotic dial with Art Deco numerals. Newman wore a 6239 in the 1970s, and his personal example sold for $17.8M in 2017.'
+  },
+  {
+    q: 'What car was the first production vehicle with direct fuel injection?',
+    opts: ['Porsche 356', 'Mercedes-Benz 300SL Gullwing', 'Ferrari 250 GT', 'Jaguar E-Type'],
+    correct: 1,
+    explain: 'The Mercedes-Benz 300SL Gullwing (1954). The fuel injection was adapted from the DB 601 engine used in Messerschmitt fighters.'
+  },
+  {
+    q: 'What was the starting price of Banksy\'s "Love is in the Bin" before it shredded?',
+    opts: ['£500K', '£1M', '£5M', '£18.5M'],
+    correct: 1,
+    explain: 'It sold for £1M at Sotheby\'s in 2018. After the shredder stunt, it was renamed and resold for £18.5M in 2021 — an 18x return in three years.'
+  },
+  {
+    q: 'How many variations of Lina Cavalieri\'s face did Fornasetti paint?',
+    opts: ['50', 'Over 500', 'Exactly 100', '12'],
+    correct: 1,
+    explain: 'Over 500. Piero Fornasetti became obsessed with the opera singer\'s face and painted it on plates, furniture, and objects in endless variations.'
+  },
+  {
+    q: 'The Hermès Birkin Himalaya is made from what material?',
+    opts: ['Ostrich leather', 'Himalayan crocodile', 'Lizard skin', 'Calf leather'],
+    correct: 1,
+    explain: 'Niloticus crocodile from the Nile region. The skin is dyed from dark brown at the edges to pale cream at the center, resembling Himalayan peaks.'
+  },
+  {
+    q: 'What did Coco Chanel\'s 2.55 bag liberate women from?',
+    opts: ['Heavy handbags', 'Having to hold their bags', 'Expensive accessories', 'Leather quality issues'],
+    correct: 1,
+    explain: 'Having to hold their bags. Before 1955, handbags were mostly clutches. Chanel added a chain strap so women could have their hands free.'
+  },
+  {
+    q: 'What does a bespoke John Lobb shoe cost for the first pair?',
+    opts: ['$3,000', '$7,000', '$15,000', '$1,200'],
+    correct: 1,
+    explain: 'About $7,000 for the first pair (including the lasts). Subsequent pairs cost about $5,000 since your lasts are already on file at the St. James\'s Street shop.'
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+  const root = document.getElementById('quiz-root');
+  if (quizIndex >= quizData.length) {
+    root.innerHTML = `
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);margin-bottom:12px;">
+          Quiz Complete
+        </div>
+        <div style="font-size:48px;color:var(--cream);margin:24px 0;">${quizScore} / ${quizData.length}</div>
+        <div style="color:var(--text-muted);font-size:14px;margin-bottom:8px;">
+          ${quizScore === quizData.length ? '"Someone\'s been paying attention." — Coop' :
+            quizScore >= 7 ? '"Not bad. You could hold your own at a dinner party." — Coop' :
+            quizScore >= 4 ? '"You\'ve got the basics. Read the collection again." — Coop' :
+            '"Tell me you didn\'t just walk into a hedge fund." — Coop'}
+        </div>
+        <button class="quiz-next" onclick="resetQuiz()">Take Again</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = quizData[quizIndex];
+  root.innerHTML = `
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((opt, i) => `
+        <button class="quiz-opt" data-idx="${i}" ${quizAnswered ? 'disabled' : ''}
+          onclick="answerQuiz(${i})">${opt}</button>
+      `).join('')}
+    </div>
+    <div class="quiz-result" id="quiz-result"></div>
+    ${quizAnswered ? `<button class="quiz-next" onclick="nextQuiz()">Next Question →</button>` : ''}
+    <div class="quiz-score">Question ${quizIndex + 1} of ${quizData.length} · Score: ${quizScore}</div>
+  `;
+}
+
+window.answerQuiz = function(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizData[quizIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach((opt, i) => {
+    opt.disabled = true;
+    if (i === q.correct) opt.classList.add('correct');
+    else if (i === idx) opt.classList.add('wrong');
+  });
+  if (idx === q.correct) quizScore++;
+  document.getElementById('quiz-result').innerHTML = `
+    <strong style="color:${idx === q.correct ? 'var(--success)' : 'var(--danger)'}">
+      ${idx === q.correct ? '✓ Correct' : '✗ Not quite'}
+    </strong><br>
+    <span style="font-size:13px;color:var(--text-muted);margin-top:6px;display:block;">${q.explain}</span>
+  `;
+  renderQuiz(); // refresh for score update
+  // reapply highlights
+  opts.forEach((opt, i) => {
+    if (i === q.correct) opt.classList.add('correct');
+    else if (i === idx) opt.classList.add('wrong');
+  });
+};
+
+window.nextQuiz = function() {
+  quizIndex++;
+  quizAnswered = false;
+  renderQuiz();
+};
+
+window.resetQuiz = function() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  renderQuiz();
+};
+
+// Initial render
+renderQuiz();
+</script>
+</body>
+</html>
